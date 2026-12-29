@@ -1,0 +1,18 @@
+{
+  "name": "whyrun",
+  "version": "0.1.0",
+  "description": "Explain which GitHub Actions workflows a change will trigger, and exactly which filter decided it, before you push.",
+  "type": "module",
+  "bin": { "whyrun": "bin/whyrun.js" },
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "types": "./src/index.d.ts",
+  "files": ["bin", "src", "CHANGELOG.md"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test", "start": "node bin/whyrun.js" },
+  "keywords": ["github-actions", "ci", "workflow", "paths-filter", "glob", "cli", "debugging", "developer-tools"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/abdullah-b-m/whyrun.git" },
+  "bugs": "https://github.com/abdullah-b-m/whyrun/issues",
+  "homepage": "https://github.com/abdullah-b-m/whyrun#readme",
+  "dependencies": { "yaml": "^2.9.1" }
+}

@@ -1,0 +1,33 @@
+name: Wrong answer
+description: whyrun and GitHub disagree about whether a workflow runs
+labels: [bug]
+body:
+  - type: textarea
+    id: trigger
+    attributes:
+      label: The workflow's "on" block
+      render: yaml
+    validations: { required: true }
+  - type: textarea
+    id: change
+    attributes:
+      label: Event, branch and changed files
+      description: Rename anything private; only the shape of the paths matters.
+    validations: { required: true }
+  - type: textarea
+    id: output
+    attributes:
+      label: whyrun output
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: actual
+    attributes:
+      label: What GitHub did
+      description: A link to a public run or pull request is ideal.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: whyrun version
+    validations: { required: true }
