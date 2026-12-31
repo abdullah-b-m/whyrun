@@ -11,7 +11,12 @@ const invalid = (reason) => ({ status: 'invalid', reason });
 
 /** Return the skip instruction in a commit message, if there is one. */
 export function findSkipToken(message = '') {
-  return SKIP_TOKENS.find((token) => message.includes(token)) ?? null;
+  const token = SKIP_TOKENS.find((token) => message.includes(token));
+  if (token) return token;
+
+  // Two empty lines separate the trailer block from the body. Only the last trailer can skip checks.
+  const trailers = /(?:\r?\n){3}(?:[A-Za-z0-9-]+:[^\r\n]*\r?\n)*(skip-checks: ?true)$/;
+  return trailers.exec(message.trimEnd())?.[1] ?? null;
 }
 
 /**

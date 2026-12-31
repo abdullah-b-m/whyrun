@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { evaluate, parseWorkflow } from '../src/index.js';
+import { evaluate, findSkipToken, parseWorkflow } from '../src/index.js';
 
 const decide = (yaml, context) => evaluate(parseWorkflow(yaml), {
   event: 'pull_request', branch: 'main', files: ['src/app.js'], ...context,
@@ -68,6 +68,27 @@ test('skip instructions apply to push and pull_request, not pull_request_target'
   assert.equal(decide('on: push', { event: 'push', message }).status, 'skip');
   assert.equal(decide('on: pull_request', { message }).status, 'skip');
   assert.equal(decide('on: pull_request_target', { event: 'pull_request_target', message }).status, 'run');
+});
+
+test('skip-checks is the final trailer for push and pull_request', () => {
+  for (const token of ['skip-checks:true', 'skip-checks: true']) {
+    const message = `docs: update examples\n\n\n${token}\n`;
+    assert.equal(findSkipToken(message), token);
+    assert.equal(decide('on: push', { event: 'push', message }).status, 'skip');
+    assert.equal(decide('on: pull_request', { message }).status, 'skip');
+    assert.equal(decide('on: pull_request_target', { event: 'pull_request_target', message }).status, 'run');
+  }
+  assert.equal(findSkipToken('docs\r\n\r\n\r\nRefs: #42\r\nskip-checks: true\r\n'), 'skip-checks: true');
+});
+
+test('a mention outside the final trailer position does not skip a workflow', () => {
+  for (const message of [
+    'Explain skip-checks: true',
+    'docs\n\nskip-checks: true',
+    'docs\n\n\nBody text\nskip-checks: true',
+    'docs\n\n\nskip-checks: true\nRefs: #42',
+    'docs\n\n\nskip-checks: false',
+  ]) assert.equal(findSkipToken(message), null, message);
 });
 
 test('contradictory or broken filters are invalid', () => {
