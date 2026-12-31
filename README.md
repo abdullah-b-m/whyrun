@@ -103,6 +103,10 @@ evaluate(parseWorkflow(yamlText), {
 - `branches`, `tags`, `paths` and their `-ignore` forms, with `!` exclusions in order
 - Pull request activity `types`
 - `[skip ci]`, `[ci skip]`, `[no ci]`, `[skip actions]` and `[actions skip]` in the head commit
+- A final [`skip-checks:true` or `skip-checks: true` trailer](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs)
+  in a trailer block preceded by two empty lines. For any preceding trailers,
+  `whyrun` recognizes only single lines like `Refs: #42`, with the colon
+  immediately after a key made of ASCII letters, digits or hyphens.
 - Filters GitHub rejects, such as `paths` together with `paths-ignore`
 
 The pattern tests use the examples from GitHub's
@@ -115,7 +119,6 @@ things outside its `on` block. `whyrun` does not look at:
 
 - job or step `if` conditions
 - disabled workflows, approval for first-time contributors, or merge conflicts
-- the `skip-checks: true` commit trailer
 - GitHub's limits for very large changes (3,000 files or 1,000 commits)
 - other events, such as `schedule` or `workflow_run`
 
